@@ -1,41 +1,36 @@
-# Sentiment Analysis
+# Recipe Reviews: Sentiment Analysis and Text Classification
 
-## Overview
+Coursework for the **Machine Learning and Data Mining** module of my MSc Data Science at the University of Salford.
 
-This project focuses on **Natural Language Processing (NLP)** to perform **sentiment analysis** on user reviews. The goal is to classify text data into **positive, neutral, or negative sentiments** based on word frequency and machine learning models.
+**Questions:** can we predict a review's sentiment from its text, and which recipes get the most negative reviews?
 
-## Features
+**Data:** the Recipe Reviews and User Feedback dataset from the UCI Machine Learning Repository.
 
-- **Data Preprocessing**: Tokenisation, stopword removal, stemming, and lemmatisation.
-- **Feature Extraction**: TF-IDF vectorisation and word embeddings.
-- **Model Training**:
-  - Logistic Regression
-  - Naïve Bayes Classifier
-  - Support Vector Machines (SVM)
-- **Evaluation Metrics**: Accuracy, F1-score, Confusion Matrix.
-- **Data Visualisation**: Word clouds, bar plots, and sentiment distribution charts.
+## Approach
 
-## Requirements
-
-- Python 3.x
-- Libraries: `numpy`, `pandas`, `nltk`, `scikit-learn`, `wordcloud`, `matplotlib`, `seaborn`
-- Jupyter Notebook
-
-## Usage
-
-1. Open `task3.ipynb` in Jupyter Notebook.
-2. Run the cells sequentially to **load data, preprocess, extract features, train models, and evaluate performance**.
-3. Visualise sentiment distributions and top words using word clouds.
+1. **Labels from star ratings:** 4–5 stars is Positive (15,482 reviews), 3 is Neutral (490) and 1–2 is Negative (2,208).
+2. **Text preprocessing (NLTK):** tokenising, lower-casing, removing stop words and Porter stemming.
+3. **Exploration:** sentiment distribution, average stars per sentiment, and review length by sentiment.
+4. **Classification:** bag-of-words features (`CountVectorizer`) and a **Multinomial Naive Bayes** classifier, with an 80/20 split.
+5. **Lexicon-based sentiment:** scored every review with **VADER** and ranked recipes by their percentage of negative reviews.
+6. **Word analysis:** word clouds and the most frequent words for the best- and worst-reviewed recipes.
 
 ## Results
 
-- Classified user reviews into **positive, neutral, and negative categories**.
-- Identified the most influential words affecting sentiment classification.
+| | Precision | Recall | F1 |
+|---|---|---|---|
+| Positive | 0.88 | 0.97 | 0.92 |
+| Negative | 0.52 | 0.27 | 0.35 |
+| Neutral | 0.33 | 0.01 | 0.02 |
 
-## References
+**Overall accuracy: 0.86.** That figure is mostly the Positive class, which makes up 85% of the test set. The model rarely catches negative reviews and almost never neutral ones. That's the main lesson here: with this much class imbalance, accuracy says little.
 
-- Dataset: **Recipe Reviews and User Feedback Dataset** (UCI Machine Learning Repository)
-- NLP techniques from **NLTK and scikit-learn** for text classification.
+**Next steps:** class weighting or resampling, TF-IDF features, and comparing Naive Bayes with logistic regression or a linear SVM on macro F1.
 
----
+## Files
 
+- `task3.ipynb`: the full workflow
+
+## Tech stack
+
+Python · pandas · NLTK (tokenising, stemming, VADER) · scikit-learn (CountVectorizer, Multinomial Naive Bayes) · WordCloud · Matplotlib · Seaborn
